@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ramaland Corporation – Your Real Estate Partner</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --navy:#0D1B3E;
+    --navy-mid:#1a2d5a;
+    --green:#3BAF78;
+    --blue-brand:#2B5FD9;
+    --gold:#C8A96E;
+    --light:#F7F5F0;
+    --white:#FFFFFF;
+    --text-muted:#6B7280;
+    --grad:linear-gradient(135deg,#3BAF78 0%,#2B8FD9 50%,#1a4fbd 100%);
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:#fff;color:var(--navy);overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px;background:rgba(13,27,62,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.08)}
+  .nav-logo{display:flex;align-items:center;gap:12px}
+  .nav-logo img{height:36px;width:36px;object-fit:contain;filter:brightness(0) invert(1)}
+  .nav-logo span{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:#fff;letter-spacing:0.02em}
+  .nav-logo span b{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.875rem;font-weight:500;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s}
+  .nav-links a:hover{color:#fff}
+  .nav-cta{background:var(--grad);color:#fff;padding:10px 22px;border-radius:6px;text-decoration:none;font-size:0.875rem;font-weight:600;transition:opacity 0.2s;white-space:nowrap}
+  .nav-cta:hover{opacity:0.85}
+
+  /* HERO */
+  .hero{min-height:100vh;background:var(--navy);display:flex;align-items:center;position:relative;overflow:hidden;padding:0 5%}
+  .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&auto=format&fit=crop&q=80') center/cover no-repeat;opacity:0.12}
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:60px 60px;opacity:0.5}
+  .hero-glow{position:absolute;top:-200px;right:-200px;width:700px;height:700px;background:radial-gradient(circle,rgba(59,175,120,0.15) 0%,transparent 70%);pointer-events:none}
+  .hero-glow2{position:absolute;bottom:-100px;left:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(43,95,217,0.12) 0%,transparent 70%);pointer-events:none}
+  .hero-wrapper{position:relative;z-index:2;width:100%;display:flex;align-items:center;justify-content:space-between;gap:60px}
+  .hero-content{flex:1;max-width:620px;animation:fadeUp 1s ease both}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(59,175,120,0.15);border:1px solid rgba(59,175,120,0.35);color:#5DD699;padding:6px 16px;border-radius:100px;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.5rem}
+  .hero-badge::before{content:'';width:6px;height:6px;background:#3BAF78;border-radius:50%;display:inline-block;animation:pulse 2s infinite}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,4.2rem);font-weight:700;color:#fff;line-height:1.15;margin-bottom:1.25rem}
+  .hero h1 .accent{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .hero p{font-size:1.1rem;color:rgba(255,255,255,0.65);line-height:1.75;max-width:520px;margin-bottom:2.5rem;font-weight:300}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn-primary{background:var(--grad);color:#fff;padding:14px 30px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.95rem;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 4px 20px rgba(59,175,120,0.3)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(59,175,120,0.4)}
+  .btn-outline{border:1.5px solid rgba(255,255,255,0.3);color:#fff;padding:14px 30px;border-radius:8px;text-decoration:none;font-weight:500;font-size:0.95rem;transition:all 0.2s}
+  .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,0.08)}
+  .hero-stats{display:flex;flex-direction:column;gap:1rem;flex-shrink:0}
+  .stat-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(10px);border-radius:12px;padding:18px 22px;min-width:170px;animation:fadeLeft 1s ease both}
+  .stat-card:nth-child(2){animation-delay:0.2s}
+  .stat-card:nth-child(3){animation-delay:0.4s}
+  .stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:#fff;line-height:1}
+  .stat-num span{font-size:1.2rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .stat-label{font-size:0.78rem;color:rgba(255,255,255,0.5);margin-top:4px;text-transform:uppercase;letter-spacing:0.06em}
+  .scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,0.35);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase}
+  .scroll-arrow{width:1px;height:40px;background:linear-gradient(to bottom,rgba(255,255,255,0.4),transparent);animation:scrollDown 1.5s ease-in-out infinite}
+
+  /* ABOUT */
+  .about{padding:100px 5%;background:var(--light)}
+  .about-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .section-eyebrow{font-size:0.78rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--green);margin-bottom:1rem}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:1.25rem}
+  .about-text{color:#4B5563;line-height:1.85;font-size:1rem;margin-bottom:1.5rem;font-weight:300}
+  .trust-badges{display:flex;gap:1.5rem;margin-top:2rem;flex-wrap:wrap}
+  .trust-badge{display:flex;align-items:center;gap:8px;font-size:0.85rem;font-weight:600;color:var(--navy)}
+  .trust-badge::before{content:'✓';display:flex;align-items:center;justify-content:center;width:22px;height:22px;background:var(--grad);color:#fff;border-radius:50%;font-size:0.75rem;flex-shrink:0}
+  .about-visual{position:relative}
+  .about-img-wrap{border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:var(--navy)}
+  .about-img-wrap img{width:100%;height:100%;object-fit:cover;opacity:0.85;transition:transform 0.6s ease}
+  .about-img-wrap:hover img{transform:scale(1.04)}
+  .about-accent{position:absolute;bottom:-30px;right:-30px;background:var(--navy);border-radius:12px;padding:24px;box-shadow:0 20px 60px rgba(13,27,62,0.25)}
+  .about-accent-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:#fff;line-height:1}
+  .about-accent-label{font-size:0.8rem;color:rgba(255,255,255,0.55);margin-top:4px}
+
+  /* SERVICES */
+  .services{padding:100px 5%;background:#fff}
+  .services-inner{max-width:1200px;margin:0 auto}
+  .section-header{text-align:center;margin-bottom:60px}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .service-card{border:1.5px solid #E8E4DC;border-radius:16px;padding:36px 28px;transition:all 0.3s ease;position:relative;overflow:hidden;cursor:default}
+  .service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform 0.3s ease}
+  .service-card:hover{border-color:transparent;box-shadow:0 20px 60px rgba(13,27,62,0.1);transform:translateY(-4px)}
+  .service-card:hover::before{transform:scaleX(1)}
+  .service-icon{width:52px;height:52px;border-radius:12px;background:var(--light);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;font-size:1.5rem}
+  .service-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:600;color:var(--navy);margin-bottom:0.75rem}
+  .service-card p{font-size:0.9rem;color:#6B7280;line-height:1.7;font-weight:300}
+
+  /* HOW WE WORK */
+  .process{padding:100px 5%;background:var(--navy);position:relative;overflow:hidden}
+  .process::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1400&auto=format&fit=crop&q=80') center/cover;opacity:0.06}
+  .process-inner{max-width:1100px;margin:0 auto;position:relative}
+  .process .section-eyebrow{color:#5DD699}
+  .process .section-title{color:#fff}
+  .process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px;position:relative}
+  .process-steps::before{content:'';position:absolute;top:36px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(59,175,120,0.5),rgba(43,95,217,0.5),transparent);z-index:0}
+  .step{text-align:center;position:relative;z-index:1}
+  .step-num{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:#fff;position:relative;backdrop-filter:blur(8px)}
+  .step-num::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px dashed rgba(59,175,120,0.3)}
+  .step h4{font-weight:600;color:#fff;margin-bottom:0.5rem;font-size:0.95rem}
+  .step p{font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.6;font-weight:300}
+
+  /* WHY US */
+  .why{padding:100px 5%;background:var(--light)}
+  .why-inner{max-width:1100px;margin:0 auto}
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:60px}
+  .why-item{background:#fff;border-radius:12px;padding:28px;display:flex;gap:16px;align-items:flex-start;border:1px solid #EDE9E0;transition:box-shadow 0.3s}
+  .why-item:hover{box-shadow:0 8px 32px rgba(13,27,62,0.08)}
+  .why-icon{width:44px;height:44px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;flex-shrink:0}
+  .why-text h4{font-weight:600;color:var(--navy);margin-bottom:0.4rem;font-size:0.95rem}
+  .why-text p{font-size:0.85rem;color:#6B7280;line-height:1.65;font-weight:300}
+
+  /* CTA */
+  .cta-band{padding:80px 5%;background:var(--grad);position:relative;overflow:hidden;text-align:center}
+  .cta-band::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&auto=format&fit=crop&q=80') center/cover;opacity:0.08}
+  .cta-band h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:#fff;margin-bottom:1rem;position:relative}
+  .cta-band p{color:rgba(255,255,255,0.8);max-width:520px;margin:0 auto 2rem;font-size:1rem;font-weight:300;line-height:1.7;position:relative}
+  .cta-band .btn-white{background:#fff;color:var(--navy);padding:14px 34px;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.95rem;transition:transform 0.2s,box-shadow 0.2s;display:inline-block;position:relative}
+  .cta-band .btn-white:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(0,0,0,0.2)}
+
+  /* CONTACT */
+  .contact{padding:100px 5%;background:#fff}
+  .contact-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start}
+  .contact-info h2{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--navy);margin-bottom:1rem}
+  .contact-info p{color:#6B7280;font-weight:300;line-height:1.75;margin-bottom:2rem;font-size:0.95rem}
+  .contact-detail{display:flex;align-items:flex-start;gap:14px;margin-bottom:1.25rem}
+  .contact-icon{width:40px;height:40px;border-radius:10px;background:var(--light);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+  .contact-detail-text strong{font-size:0.8rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);display:block;margin-bottom:2px}
+  .contact-detail-text span{font-size:0.95rem;color:var(--navy);font-weight:500}
+  .contact-form{background:var(--light);border-radius:16px;padding:40px;border:1px solid #EDE9E0}
+  .form-group{margin-bottom:1.25rem}
+  .form-group label{display:block;font-size:0.82rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--navy);margin-bottom:8px}
+  .form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;border:1.5px solid #DDD8CF;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.92rem;color:var(--navy);background:#fff;outline:none;transition:border-color 0.2s}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--green)}
+  .form-group textarea{height:100px;resize:vertical}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .form-submit{width:100%;padding:14px;border:none;border-radius:8px;background:var(--grad);color:#fff;font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;transition:opacity 0.2s}
+  .form-submit:hover{opacity:0.9}
+
+  /* FOOTER */
+  footer{background:var(--navy);color:rgba(255,255,255,0.55);padding:60px 5% 30px}
+  .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:3rem}
+  .footer-brand .logo-text{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:1rem;display:block}
+  .footer-brand .logo-text b{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .footer-brand p{font-size:0.88rem;line-height:1.7;max-width:260px;font-weight:300}
+  .footer-col h5{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;color:#fff;font-weight:700;margin-bottom:1rem}
+  .footer-col ul{list-style:none}
+  .footer-col ul li{margin-bottom:0.6rem}
+  .footer-col ul li a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.88rem;transition:color 0.2s;font-weight:300}
+  .footer-col ul li a:hover{color:#fff}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+  .footer-bottom p{font-size:0.82rem}
+  .footer-bottom .tagline{font-size:0.82rem;color:rgba(255,255,255,0.35);font-style:italic}
+
+  /* ANIMATIONS */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeLeft{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+  @keyframes scrollDown{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .about-inner,.contact-inner{grid-template-columns:1fr}
+    .services-grid{grid-template-columns:1fr 1fr}
+    .process-steps{grid-template-columns:1fr 1fr}
+    .why-grid{grid-template-columns:1fr}
+    .hero-wrapper{flex-direction:column;justify-content:center;padding-top:100px;padding-bottom:60px}
+    .hero-stats{flex-direction:row;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.1);padding-top:2rem;width:100%}
+    .footer-inner{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+  }
+  @media(max-width:600px){
+    .services-grid{grid-template-columns:1fr}
+    .process-steps{grid-template-columns:1fr 1fr}
+    .process-steps::before{display:none}
+    .form-row{grid-template-columns:1fr}
+    .footer-inner{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span>RAMA<b>LAND</b></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-wrapper">
+    <div class="hero-content">
+      <div class="hero-badge">📍 Lucena, Quezon — Philippines</div>
+      <h1>Your Real Estate Partner for <span class="accent">Every Step.</span></h1>
+      <p>From lot acquisition to land development, title transfer to leasing — Ramaland Corporation brings trusted expertise to every property journey in Quezon Province and beyond.</p>
+      <div class="hero-btns">
+        <a href="#services" class="btn-primary">Explore Our Services</a>
+        <a href="#contact" class="btn-outline">Talk to an Expert</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">10<span>+</span></div>
+        <div class="stat-label">Years of Trust</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">500<span>+</span></div>
+        <div class="stat-label">Properties Handled</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Core Services</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Who We Are</div>
+      <h2 class="section-title">Trusted. Reliable. Professional.</h2>
+      <p class="about-text">Ramaland Corporation is a premier real estate company rooted in Lucena, Quezon Province. We serve homeowners, investors, and businesses with integrity and deep local knowledge — guiding every client through the complex world of Philippine real estate with clarity and confidence.</p>
+      <p class="about-text">Whether you're buying your first lot, developing land, or navigating the legal landscape of title transfer, our team of seasoned professionals is beside you every step of the way.</p>
+      <div class="trust-badges">
+        <div class="trust-badge">Licensed Brokers</div>
+        <div class="trust-badge">SEC Registered</div>
+        <div class="trust-badge">Local Market Experts</div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&auto=format&fit=crop&q=80" alt="Ramaland Corporation Office" loading="lazy"/>
+      </div>
+      <div class="about-accent">
+        <div class="about-accent-num">100%</div>
+        <div class="about-accent-label">Client Satisfaction<br>Promise</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">What We Offer</div>
+      <h2 class="section-title">Comprehensive Real Estate Services</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🏗️</div>
+        <h3>Lot Selling</h3>
+        <p>Discover prime lot offerings across Quezon Province — residential, commercial, and industrial — backed by clean titles and fair valuations.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🏡</div>
+        <h3>House & Lot Selling</h3>
+        <p>Find your dream home in a trusted community. We match buyers to properties that fit their lifestyle, budget, and future goals.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🏘️</div>
+        <h3>Land Development</h3>
+        <p>From raw land to ready-for-build plots, we manage every phase of land development — planning, permits, and project execution.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📜</div>
+        <h3>Title Transfer</h3>
+        <p>Navigating transfer of ownership is complex. Our team handles the full documentation, BIR processing, and registration on your behalf.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🔑</div>
+        <h3>Leasing</h3>
+        <p>Flexible leasing solutions for residential and commercial properties. We connect tenants and landlords with transparent, binding agreements.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📊</div>
+        <h3>Appraisal & Consultancy</h3>
+        <p>Get accurate property valuations and expert advice on investment decisions, zoning, market trends, and long-term asset strategies.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">How We Work</div>
+      <h2 class="section-title" style="color:#fff">Simple. Transparent. Effective.</h2>
+    </div>
+    <div class="process-steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h4>Initial Consultation</h4>
+        <p>We listen to your goals, assess your needs, and clarify every option available to you.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <h4>Property Matching</h4>
+        <p>We source properties or buyers that align with your requirements and present curated options.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <h4>Due Diligence</h4>
+        <p>Full verification of titles, permits, and legal compliance before any transaction proceeds.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <h4>Deal Closing</h4>
+        <p>We finalize all paperwork, coordinate with authorities, and ensure a smooth handover.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="why-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Why Choose Us</div>
+      <h2 class="section-title">Built on Trust,<br>Driven by Results</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <div class="why-icon">🗺️</div>
+        <div class="why-text">
+          <h4>Deep Local Knowledge</h4>
+          <p>Years operating in Lucena and Quezon Province gives us unmatched insight into local market conditions, pricing, and zoning regulations.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-icon">⚖️</div>
+        <div class="why-text">
+          <h4>Legal Expertise</h4>
+          <p>Our in-house specialists handle all documentation, BIR filings, and Registry of Deeds transactions — so nothing slips through the cracks.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-icon">🤝</div>
+        <div class="why-text">
+          <h4>Client-First Approach</h4>
+          <p>We prioritize long-term relationships over one-time transactions. Your satisfaction is the measure of our success.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-icon">🔍</div>
+        <div class="why-text">
+          <h4>Transparent Dealings</h4>
+          <p>No hidden fees. No surprises. Every step is communicated clearly, with full disclosure at every stage of the process.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <h2>Ready to Find Your Perfect Property?</h2>
+  <p>Whether you're buying, selling, leasing, or developing — Ramaland Corporation is your partner every step of the way.</p>
+  <a href="#contact" class="btn-white">Start a Conversation →</a>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <h2>Get in Touch</h2>
+      <p>Have a property in mind, or simply want to explore your options? Our team is ready to assist you — no obligation, just honest advice.</p>
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail-text">
+          <strong>Location</strong>
+          <span>Lucena City, Quezon Province, Philippines</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail-text">
+          <strong>Phone</strong>
+          <span>+63 (0) 917-XXX-XXXX</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-detail-text">
+          <strong>Email</strong>
+          <span>info@ramalandcorp.com</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-detail-text">
+          <strong>Office Hours</strong>
+          <span>Mon–Sat, 8:00 AM – 5:00 PM</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Juan"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Dela Cruz"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="juan@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Contact Number</label>
+        <input type="tel" placeholder="+63 917 XXX XXXX"/>
+      </div>
+      <div class="form-group">
+        <label>Service Interested In</label>
+        <select>
+          <option value="">Select a service...</option>
+          <option>Lot Selling</option>
+          <option>House & Lot Selling</option>
+          <option>Land Development</option>
+          <option>Title Transfer</option>
+          <option>Leasing</option>
+          <option>Appraisal</option>
+          <option>Consultancy</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your property needs..."></textarea>
+      </div>
+      <button class="form-submit" onclick="alert('Thank you! A Ramaland agent will contact you shortly.')">Send Inquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-text">RAMA<b>LAND</b> Corporation</span>
+      <p>Your trusted real estate partner in Lucena City and across Quezon Province. Building futures, one property at a time.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#">Lot Selling</a></li>
+        <li><a href="#">House & Lot</a></li>
+        <li><a href="#">Land Development</a></li>
+        <li><a href="#">Title Transfer</a></li>
+        <li><a href="#">Leasing</a></li>
+        <li><a href="#">Appraisal</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Testimonials</a></li>
+        <li><a href="#">Properties</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Disclaimer</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Ramaland Corporation. All rights reserved.</p>
+    <span class="tagline">Trusted. Reliable. Professional.</span>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}
+    })
+  },{threshold:0.12});
+  reveals.forEach(r=>obs.observe(r));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const t=document.querySelector(a.getAttribute('href'));
+      if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+    })
+  });
+
+  window.addEventListener('scroll',()=>{
+    const nav=document.querySelector('nav');
+    nav.style.background=window.scrollY>50?'rgba(13,27,62,0.98)':'rgba(13,27,62,0.95)';
+  });
+</script>
+</body>
+</html>
